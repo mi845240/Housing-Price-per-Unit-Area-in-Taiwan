@@ -1,0 +1,81 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3
+4          data Taipei;
+5          input transdata age MRT stores lat long price;
+6          n = _N_;
+7          datalines;
+422        ;
+423        run;
+NOTE: DATA WORK.TAIPEI
+
+NOTE: Processing inline DATALINES (414 lines)
+
+NOTE: The data set WORK.TAIPEI has 100 observations and 8 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+424        data new;
+425        set Taipei;
+426               if n=9 OR n=17 OR n=32 OR n=36 OR n=48 OR n=52 OR n=106 OR n=114 OR n=117 OR
+427        n=127
+428               OR n=129 OR n=149 OR n=167 OR n=170 OR n=185 OR n=188 OR n=221 OR n=229 OR
+429        n=250 OR n=256
+430               OR n=271 OR n=272 OR n=286 OR n=308 OR n=313 OR n=335 OR n=345 OR n=348 OR
+431        n=360 OR n=362
+432               OR n=380 OR n=390 OR n=392 OR n=408 then delete;
+433        run;
+NOTE: DATA WORK.NEW
+
+
+NOTE: There were 100 observations read from the data set WORK.TAIPEI.
+NOTE: The data set WORK.NEW has 94 observations and 8 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+434        data model;
+435        set new;
+436               age2 = age*age;;
+437               ageMRT= age*MRT;
+438               ageStores = age*stores;
+439               ageLat = age*lat;
+440               ageLong = age*long;
+441               MRTstores=MRT*stores;
+442               MRTlat=MRT*Lat;
+443               MRTlong=MRT*Long;
+444               storesLat=stores*lat;
+445               storesLong=stores*long;
+446               latLong=lat*long;
+447        run;
+NOTE: DATA WORK.MODEL
+
+
+NOTE: There were 94 observations read from the data set WORK.NEW.
+NOTE: The data set WORK.MODEL has 94 observations and 19 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+448        proc reg data =model;
+449               model price = MRT stores lat ageMRT ageLat MRTstores MRTlat storesLat age2;
+450               model price = MRT lat ageMRT stores MRTlat age storesLat MRTstores age2 / spec;
+451               output out=final cookd=cook_dist h=h p=pred rstudent=res;
+452        run;
+453        proc univariate data = final normal;
+NOTE: PROC REG data=WORK.MODEL
+
+NOTE: PROC REG: processed 2 job(s) in batch
+NOTE: Output dataset WORK.FINAL written.
+454        var res;
+455               qqplot res / normal;
+456               probplot res/ normal;
+457        run;
+NOTE: PROC UNIVARIATE
+NOTE: ODS plot written: ./ods_output/univariate_qqplot_res.svg
+NOTE: ODS plot written: ./ods_output/univariate_probplot_res.svg
+NOTE: ODS plot written: ./ods_output/reg_diagnostics.svg
+NOTE: ODS plot written: ./ods_output/reg_residuals.svg
+NOTE: ODS plot written: ./ods_output/reg_residuals2.svg
+NOTE: ODS plot written: ./ods_output/reg_diagnostics1.svg
+NOTE: ODS plot written: ./ods_output/reg_residuals1.svg
+NOTE: ODS plot written: ./ods_output/reg_residuals21.svg

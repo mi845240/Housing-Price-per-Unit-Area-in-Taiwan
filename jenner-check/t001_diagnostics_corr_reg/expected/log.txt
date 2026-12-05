@@ -1,0 +1,50 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3
+4          data Taipei;
+5          input transdata age MRT stores lat long price;
+6          n = _N_;
+7          datalines;
+422        ;
+423        run;
+NOTE: DATA WORK.TAIPEI
+
+NOTE: Processing inline DATALINES (414 lines)
+
+NOTE: The data set WORK.TAIPEI has 100 observations and 8 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+424        proc corr data = taipei;
+425               var price age MRT stores lat long;
+426        run;
+NOTE: PROC CORR data=WORK.TAIPEI
+
+427        *---MULTIPLE REGRESSION AND RESIDUAL ANALYSIS---;
+428        *basic predictors model - includes squared partial corr coef. for each parameter;
+429        proc reg data = Taipei corr;
+430               model price = age MRT stores lat long / pcorr2 partial r influence;
+431               output out=residuals cookd=cook_dist h=h p=pred rstudent=res;
+432        run;
+433        *display unusual observations by cook's distance, leverage, or jackknife residuals;
+434        proc print data = residuals;
+NOTE: PROC REG data=WORK.TAIPEI
+
+NOTE: PROC REG: processed 1 job(s) in batch
+NOTE: Output dataset WORK.RESIDUALS written.
+435               where (cook_dist > 1) OR (h > .029) OR (res > 1.9658) OR (res < -1.9658);
+436               *h: 2(5+1)/414 = .029  ---  res: t(407, .975) = 1.9658;
+437        run;
+NOTE: PROC PRINT data=WORK.RESIDUALS
+
+
+NOTE: There were 83 observations read from the data set WORK.RESIDUALS.
+      WHERE (cook_dist>1) or (h>0.029) or (res>1.9658) or (res<-1.9658);
+NOTE: PROC PRINT elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: ODS plot written: ./ods_output/reg_diagnostics.svg
+NOTE: ODS plot written: ./ods_output/reg_residuals.svg
+NOTE: ODS plot written: ./ods_output/reg_partial.svg
+NOTE: ODS plot written: ./ods_output/reg_residualchart.svg

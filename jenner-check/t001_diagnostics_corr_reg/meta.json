@@ -1,0 +1,7 @@
+{
+  "bundle": "t001_diagnostics_corr_reg",
+  "source_file": "Housing_Price_project.sas",
+  "source_blob_sha": "34027e1855483c3c360037c3b8494d1b0b43ab9c",
+  "source_commit": "b1b67b8231acc5502298fe856cd4c062f1753de2",
+  "notes": "Their script's DATA step and datalines unchanged, followed by a contiguous slice of their PROC steps; autoexec caps input at 100 rows."
+}

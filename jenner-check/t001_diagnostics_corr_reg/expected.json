@@ -1,0 +1,18 @@
+{
+  "_captured_at": "2026-12-05T05:46:58.843342Z",
+  "_captured_run_id": "r_c81997ddaa904215bbc74b9f83434f79",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "NOTE: The data set WORK.TAIPEI has 100 observations and 8 variables.",
+    "NOTE: Processing inline DATALINES (414 lines)"
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}
