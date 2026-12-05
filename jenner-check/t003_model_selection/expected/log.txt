@@ -1,0 +1,77 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3
+4          data Taipei;
+5          input transdata age MRT stores lat long price;
+6          n = _N_;
+7          datalines;
+422        ;
+423        run;
+NOTE: DATA WORK.TAIPEI
+
+NOTE: Processing inline DATALINES (414 lines)
+
+NOTE: The data set WORK.TAIPEI has 100 observations and 8 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+424        data new;
+425        set Taipei;
+426               if n=9 OR n=17 OR n=32 OR n=36 OR n=48 OR n=52 OR n=106 OR n=114 OR n=117 OR
+427        n=127
+428               OR n=129 OR n=149 OR n=167 OR n=170 OR n=185 OR n=188 OR n=221 OR n=229 OR
+429        n=250 OR n=256
+430               OR n=271 OR n=272 OR n=286 OR n=308 OR n=313 OR n=335 OR n=345 OR n=348 OR
+431        n=360 OR n=362
+432               OR n=380 OR n=390 OR n=392 OR n=408 then delete;
+433        run;
+NOTE: DATA WORK.NEW
+
+
+NOTE: There were 100 observations read from the data set WORK.TAIPEI.
+NOTE: The data set WORK.NEW has 94 observations and 8 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+434        data model;
+435        set new;
+436               age2 = age*age;;
+437               ageMRT= age*MRT;
+438               ageStores = age*stores;
+439               ageLat = age*lat;
+440               ageLong = age*long;
+441               MRTstores=MRT*stores;
+442               MRTlat=MRT*Lat;
+443               MRTlong=MRT*Long;
+444               storesLat=stores*lat;
+445               storesLong=stores*long;
+446               latLong=lat*long;
+447        run;
+NOTE: DATA WORK.MODEL
+
+
+NOTE: There were 94 observations read from the data set WORK.NEW.
+NOTE: The data set WORK.MODEL has 94 observations and 19 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+448        *Max model - note that the terms ageLong, storesLong, and latLong are not included
+449        because they caused an error in the model;
+450        proc reg data=model plots=none;
+451               model price = age MRT stores lat long ageMRT ageStores ageLat MRTstores MRTlat
+452        MRTlong storesLat age2;
+453        run;
+454        *stepwise and backward selection of model;
+455        proc reg data = model plots=none;
+NOTE: PROC REG data=WORK.MODEL
+
+NOTE: PROC REG: processed 1 job(s) in batch
+456               model price = age MRT stores lat long ageMRT ageStores ageLat MRTstores MRTlat
+457        MRTlong storesLat age2/ selection=stepwise slstay=.05 slentry=.15;
+458               model price = age MRT stores lat long ageMRT ageStores ageLat MRTstores MRTlat
+459        MRTlong storesLat age2/ selection= backward slstay =.05;
+460        run;
+NOTE: PROC REG data=WORK.MODEL
+
+NOTE: PROC REG: processed 2 job(s) in batch

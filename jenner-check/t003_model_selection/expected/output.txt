@@ -1,0 +1,488 @@
+                                                   The Jenner System              05:46 Saturday, December 5, 2026     1
+
+                                                   The REG Procedure
+                                                     Model: MODEL1                                                      
+                                               Dependent Variable: price                                                
+
+                                         Number of Observations Read        94
+                                         Number of Observations Used        94
+
+                                                 Analysis of Variance                         
+
+                                                      Sum of       Mean
+                         Source                 DF     Squares      Square   F Value    Pr > F
+                         ---------------  --------  ----------  ----------  --------  --------
+                         Model                  13       13837  1064.39642     52.70    <.0001
+                         Error                  80  1615.67925    20.19599                    
+                         Corrected Total        93       15453                                
+
+                               Root MSE             4.49399    R-Square            0.8954
+                               Dependent Mean      38.51702    Adj R-Sq            0.8785
+                               Coeff Var           11.66756
+
+                                                  Parameter Estimates                         
+
+                          Variable         DF     Estimate  Standard Error   t Value  Pr > |t|
+                          ---------  --------  -----------  --------------  --------  --------
+                          Intercept         1       -64605           16404     -3.94    0.0002
+                          age               1    186.34542       141.23558      1.32    0.1908
+                          MRT               1     16.90864        11.20599      1.51    0.1353
+                          stores            1   2905.03754       832.54057      3.49    0.0008
+                          lat               1   1130.27713       271.50507      4.16    <.0001
+                          long              1    299.71323       157.56517      1.90    0.0608
+                          ageMRT            1  -0.00005010      0.00009119     -0.55    0.5842
+                          ageStores         1     -0.03181         0.01819     -1.75    0.0841
+                          ageLat            1     -7.47951         5.65649     -1.32    0.1898
+                          MRTstores         1  -0.00065598      0.00042509     -1.54    0.1267
+                          MRTlat            1     -0.23909         0.13391     -1.79    0.0780
+                          MRTlong           1     -0.09004         0.11296     -0.80    0.4278
+                          storesLat         1   -116.27156        33.33227     -3.49    0.0008
+                          age2              1      0.00666         0.00437      1.52    0.1317
+
+
+                                                   The Jenner System              05:46 Saturday, December 5, 2026     2
+
+                                                   The REG Procedure
+                                                     Model: MODEL1                                                      
+                                               Dependent Variable: price                                                
+
+                                         Number of Observations Read        94
+                                         Number of Observations Used        94
+
+                                               Stepwise Selection: Step 1
+                             Variable MRTlat Entered: R-Square = 0.5785 and C(p) = 232.4830
+
+
+                                                 Analysis of Variance                         
+
+                                                      Sum of       Mean
+                         Source                 DF     Squares      Square   F Value    Pr > F
+                         ---------------  --------  ----------  ----------  --------  --------
+                         Model                   1  8939.96975  8939.96975    126.29    <.0001
+                         Error                  92  6512.86302    70.79199                    
+                         Corrected Total        93       15453                                
+
+                     Variable   Parameter Estimate  Standard Error  Type II SS   F Value    Pr > F
+                     ---------  ------------------  --------------  ----------  --------  --------
+                     Intercept            47.05320         1.15330      117836   1664.53    <.0001
+                     MRTlat            -0.00032048      0.00002852  8939.96975    126.29    <.0001
+
+                                            Bounds on condition number: 1, 1
+
+
+                                               Stepwise Selection: Step 2
+                              Variable age Entered: R-Square = 0.6816 and C(p) = 155.6351
+
+
+                                                 Analysis of Variance                         
+
+                                                      Sum of       Mean
+                         Source                 DF     Squares      Square   F Value    Pr > F
+                         ---------------  --------  ----------  ----------  --------  --------
+                         Model                   2       10532  5266.18981     97.39    <.0001
+                         Error                  91  4920.45316    54.07091                    
+                         Corrected Total        93       15453                                
+
+                     Variable   Parameter Estimate  Standard Error  Type II SS   F Value    Pr > F
+                     ---------  ------------------  --------------  ----------  --------  --------
+                     Intercept            53.31365         1.53191       65490   1211.18    <.0001
+                     age                  -0.36652         0.06754  1592.40986     29.45    <.0001
+                     MRTlat            -0.00030596      0.00002507  8055.22968    148.98    <.0001
+
+                                       Bounds on condition number: 1.0115, 4.0461
+
+
+                                               Stepwise Selection: Step 3
+                              Variable lat Entered: R-Square = 0.7420 and C(p) = 111.4432
+
+
+                                                 Analysis of Variance                         
+
+                                                      Sum of       Mean
+                         Source                 DF     Squares      Square   F Value    Pr > F
+                         ---------------  --------  ----------  ----------  --------  --------
+                         Model                   3       11465  3821.75711     86.26    <.0001
+                         Error                  90  3987.56144    44.30624                    
+                         Corrected Total        93       15453                                
+
+                     Variable   Parameter Estimate  Standard Error  Type II SS   F Value    Pr > F
+                     ---------  ------------------  --------------  ----------  --------  --------
+                     Intercept         -9008.82941      1974.91242   921.94693     20.81    <.0001
+                     age                  -0.39573         0.06147  1836.42706     41.45    <.0001
+                     lat                 362.84997        79.07586   932.89172     21.06    <.0001
+                     MRTlat            -0.00020465      0.00003166  1851.48230     41.79    <.0001
+
+                                       Bounds on condition number: 1.969, 14.814
+
+
+                                               Stepwise Selection: Step 4
+                               Variable MRT Entered: R-Square = 0.8151 and C(p) = 57.4370
+
+
+                                                 Analysis of Variance                         
+
+                                                      Sum of       Mean
+                         Source                 DF     Squares      Square   F Value    Pr > F
+                         ---------------  --------  ----------  ----------  --------  --------
+                         Model                   4       12596  3149.09295     98.12    <.0001
+                         Error                  89  2856.46097    32.09507                    
+                         Corrected Total        93       15453                                
+
+                     Variable   Parameter Estimate  Standard Error  Type II SS   F Value    Pr > F
+                     ---------  ------------------  --------------  ----------  --------  --------
+                     Intercept              -16402      2091.93919  1972.98885     61.47    <.0001
+                     age                  -0.39750         0.05232  1852.87618     57.73    <.0001
+                     MRT                   7.60593         1.28121  1131.10047     35.24    <.0001
+                     lat                 659.01642        83.77662  1986.02666     61.88    <.0001
+                     MRTlat               -0.30501         0.05134  1132.61957     35.29    <.0001
+
+                                     Bounds on condition number: 7153358, 57211526
+
+
+                                               Stepwise Selection: Step 5
+                             Variable MRTlong Entered: R-Square = 0.8462 and C(p) = 35.6570
+
+
+                                                 Analysis of Variance                         
+
+                                                      Sum of       Mean
+                         Source                 DF     Squares      Square   F Value    Pr > F
+                         ---------------  --------  ----------  ----------  --------  --------
+                         Model                   5       13077  2615.32676     96.86    <.0001
+                         Error                  88  2376.19897    27.00226                    
+                         Corrected Total        93       15453                                
+
+                     Variable   Parameter Estimate  Standard Error  Type II SS   F Value    Pr > F
+                     ---------  ------------------  --------------  ----------  --------  --------
+                     Intercept              -12300      2151.22463   882.75191     32.69    <.0001
+                     age                  -0.41418         0.04815  1998.05246     74.00    <.0001
+                     MRT                  24.54000         4.18378   928.99265     34.40    <.0001
+                     lat                 494.86790        86.13810   891.22648     33.01    <.0001
+                     MRTlat               -0.18070         0.05556   285.65874     10.58    0.0016
+                     MRTlong              -0.16491         0.03910   480.26200     17.79    <.0001
+
+                                   Bounds on condition number: 116911925, 1087638619
+
+
+                                               Stepwise Selection: Step 6
+                              Variable long Entered: R-Square = 0.8684 and C(p) = 20.7014
+
+
+                                                 Analysis of Variance                         
+
+                                                      Sum of       Mean
+                         Source                 DF     Squares      Square   F Value    Pr > F
+                         ---------------  --------  ----------  ----------  --------  --------
+                         Model                   6       13419  2236.51146     95.67    <.0001
+                         Error                  87  2033.76401    23.37660                    
+                         Corrected Total        93       15453                                
+
+                     Variable   Parameter Estimate  Standard Error  Type II SS   F Value    Pr > F
+                     ---------  ------------------  --------------  ----------  --------  --------
+                     Intercept              -63850           13617   513.99164     21.99    <.0001
+                     age                  -0.38487         0.04545  1676.26557     71.71    <.0001
+                     MRT                  38.81239         5.39069  1211.80828     51.84    <.0001
+                     lat                 342.58342        89.47974   342.66094     14.66    0.0002
+                     long                455.41530       118.98966   342.43496     14.65    0.0002
+                     MRTlat                0.00386         0.07069     0.06961      0.00    0.9566
+                     MRTlong              -0.32024         0.05451   806.97074     34.52    <.0001
+
+                                   Bounds on condition number: 262388836, 2729176975
+
+
+                                               Stepwise Selection: Step 7
+                             Variable MRTlat Removed: R-Square = 0.8684 and C(p) = 18.7048
+
+
+                                                 Analysis of Variance                         
+
+                                                      Sum of       Mean
+                         Source                 DF     Squares      Square   F Value    Pr > F
+                         ---------------  --------  ----------  ----------  --------  --------
+                         Model                   5       13419  2683.79983    116.12    <.0001
+                         Error                  88  2033.83363    23.11175                    
+                         Corrected Total        93       15453                                
+
+                     Variable   Parameter Estimate  Standard Error  Type II SS   F Value    Pr > F
+                     ---------  ------------------  --------------  ----------  --------  --------
+                     Intercept              -63404           10826   792.78435     34.30    <.0001
+                     age                  -0.38509         0.04502  1690.93384     73.16    <.0001
+                     MRT                  38.63148         4.22655  1930.82925     83.54    <.0001
+                     lat                 346.27057        58.32828   814.52709     35.24    <.0001
+                     long                450.98613        86.51500   628.02409     27.17    <.0001
+                     MRTlong              -0.31796         0.03478  1931.24645     83.56    <.0001
+
+                                   Bounds on condition number: 108104887, 1080938792
+
+
+                                               Stepwise Selection: Step 8
+                              Variable age2 Entered: R-Square = 0.8727 and C(p) = 17.3782
+
+
+                                                 Analysis of Variance                         
+
+                                                      Sum of       Mean
+                         Source                 DF     Squares      Square   F Value    Pr > F
+                         ---------------  --------  ----------  ----------  --------  --------
+                         Model                   6       13486  2247.69713     99.43    <.0001
+                         Error                  87  1966.64999    22.60517                    
+                         Corrected Total        93       15453                                
+
+                     Variable   Parameter Estimate  Standard Error  Type II SS   F Value    Pr > F
+                     ---------  ------------------  --------------  ----------  --------  --------
+                     Intercept              -63396           10706   792.59159     35.06    <.0001
+                     age                  -0.69851         0.18718   314.80782     13.93    0.0003
+                     MRT                  37.61760         4.22114  1795.27222     79.42    <.0001
+                     lat                 358.37659        58.11135   859.73602     38.03    <.0001
+                     long                448.44917        85.57426   620.79460     27.46    <.0001
+                     MRTlong              -0.30961         0.03474  1795.59831     79.43    <.0001
+                     age2                  0.00767         0.00445    67.18363      2.97    0.0883
+
+                                   Bounds on condition number: 110244884, 1322815255
+
+
+                                               Stepwise Selection: Step 9
+                              Variable age2 Removed: R-Square = 0.8684 and C(p) = 18.7048
+
+
+                                                 Analysis of Variance                         
+
+                                                      Sum of       Mean
+                         Source                 DF     Squares      Square   F Value    Pr > F
+                         ---------------  --------  ----------  ----------  --------  --------
+                         Model                   5       13419  2683.79983    116.12    <.0001
+                         Error                  88  2033.83363    23.11175                    
+                         Corrected Total        93       15453                                
+
+                     Variable   Parameter Estimate  Standard Error  Type II SS   F Value    Pr > F
+                     ---------  ------------------  --------------  ----------  --------  --------
+                     Intercept              -63404           10826   792.78435     34.30    <.0001
+                     age                  -0.38509         0.04502  1690.93384     73.16    <.0001
+                     MRT                  38.63148         4.22655  1930.82925     83.54    <.0001
+                     lat                 346.27057        58.32828   814.52709     35.24    <.0001
+                     long                450.98613        86.51500   628.02409     27.17    <.0001
+                     MRTlong              -0.31796         0.03478  1931.24645     83.56    <.0001
+
+                                   Bounds on condition number: 108104887, 1080938792
+
+
+                  Stepwise selection stops because the variable to be entered is the one just removed.
+
+
+                                               Summary of Stepwise Selection                                                
+
+    Step  Variable Entered  Variable Removed  Number Vars In  Partial R-Square  Model R-Square      C(p)   F Value    Pr > F
+--------  ----------------  ----------------  --------------  ----------------  --------------  --------  --------  --------
+       1  MRTlat                                           1            0.5785          0.5785  232.4830    126.29    <.0001
+       2  age                                              2            0.1030          0.6816  155.6351     29.45    <.0001
+       3  lat                                              3            0.0604          0.7420  111.4432     21.06    <.0001
+       4  MRT                                              4            0.0732          0.8151   57.4370     35.24    <.0001
+       5  MRTlong                                          5            0.0311          0.8462   35.6570     17.79    <.0001
+       6  long                                             6            0.0222          0.8684   20.7014     14.65    0.0002
+       7                    MRTlat                         5            0.0000          0.8684   18.7048      0.00    0.9566
+       8  age2                                             6            0.0043          0.8727   17.3782      2.97    0.0883
+       9                    age2                           5            0.0043          0.8684   18.7048      2.97    0.0883
+
+                                                   The REG Procedure
+                                                     Model: MODEL2                                                      
+                                               Dependent Variable: price                                                
+
+                                         Number of Observations Read        94
+                                         Number of Observations Used        94
+
+                                              Backward Elimination: Step 0
+                              All Variables Entered: R-Square = 0.8954 and C(p) = 14.0000
+
+
+                                                 Analysis of Variance                         
+
+                                                      Sum of       Mean
+                         Source                 DF     Squares      Square   F Value    Pr > F
+                         ---------------  --------  ----------  ----------  --------  --------
+                         Model                  13       13837  1064.39642     52.70    <.0001
+                         Error                  80  1615.67924    20.19599                    
+                         Corrected Total        93       15453                                
+
+                     Variable   Parameter Estimate  Standard Error  Type II SS   F Value    Pr > F
+                     ---------  ------------------  --------------  ----------  --------  --------
+                     Intercept              -64605           16404   313.26501     15.51    0.0002
+                     age                 186.34541       141.23558    35.15720      1.74    0.1908
+                     MRT                  16.90864        11.20599    45.98137      2.28    0.1353
+                     stores             2905.03742       832.54051   245.89963     12.18    0.0008
+                     lat                1130.27708       271.50505   350.00897     17.33    <.0001
+                     long                299.71327       157.56516    73.07296      3.62    0.0607
+                     ageMRT            -0.00005010      0.00009119     6.09648      0.30    0.5842
+                     ageStores            -0.03181         0.01819    61.77216      3.06    0.0841
+                     ageLat               -7.47951         5.65649    35.31153      1.75    0.1898
+                     MRTstores         -0.00065598      0.00042509    48.09374      2.38    0.1267
+                     MRTlat               -0.23909         0.13391    64.38290      3.19    0.0780
+                     MRTlong              -0.09004         0.11296    12.83155      0.64    0.4278
+                     storesLat          -116.27155        33.33227   245.74364     12.17    0.0008
+                     age2                  0.00666         0.00437    46.83646      2.32    0.1317
+
+                                  Bounds on condition number: 1304476652, 30257351746
+
+
+                                              Backward Elimination: Step 1
+                             Variable ageMRT Removed: R-Square = 0.8950 and C(p) = 12.3019
+
+
+                                                 Analysis of Variance                         
+
+                                                      Sum of       Mean
+                         Source                 DF     Squares      Square   F Value    Pr > F
+                         ---------------  --------  ----------  ----------  --------  --------
+                         Model                  12       13831  1152.58809     57.57    <.0001
+                         Error                  81  1621.77572    20.02192                    
+                         Corrected Total        93       15453                                
+
+                     Variable   Parameter Estimate  Standard Error  Type II SS   F Value    Pr > F
+                     ---------  ------------------  --------------  ----------  --------  --------
+                     Intercept              -59347           13265   400.75068     20.02    <.0001
+                     age                 173.01191       138.53409    31.22802      1.56    0.2153
+                     MRT                  12.93630         8.52462    46.10790      2.30    0.1330
+                     stores             3031.60874       796.57778   289.99847     14.48    0.0003
+                     lat                1172.50735       259.27332   409.46923     20.45    <.0001
+                     long                247.77963       125.51903    78.02214      3.90    0.0518
+                     ageStores            -0.02789         0.01666    56.12473      2.80    0.0979
+                     ageLat               -6.94811         5.54912    31.38998      1.57    0.2141
+                     MRTstores         -0.00068488      0.00042000    53.24011      2.66    0.1068
+                     MRTlat               -0.27471         0.11666   111.01705      5.54    0.0210
+                     MRTlong              -0.05004         0.08600     6.77913      0.34    0.5623
+                     storesLat          -121.34081        31.89153   289.84702     14.48    0.0003
+                     age2                  0.00699         0.00431    52.62430      2.63    0.1089
+
+                                   Bounds on condition number: 762653801, 16809977964
+
+
+                                              Backward Elimination: Step 2
+                             Variable MRTlong Removed: R-Square = 0.8946 and C(p) = 10.6375
+
+
+                                                 Analysis of Variance                         
+
+                                                      Sum of       Mean
+                         Source                 DF     Squares      Square   F Value    Pr > F
+                         ---------------  --------  ----------  ----------  --------  --------
+                         Model                  11       13824  1256.75254     63.28    <.0001
+                         Error                  82  1628.55485    19.86043                    
+                         Corrected Total        93       15453                                
+
+                     Variable   Parameter Estimate  Standard Error  Type II SS   F Value    Pr > F
+                     ---------  ------------------  --------------  ----------  --------  --------
+                     Intercept              -55543           11496   463.58691     23.34    <.0001
+                     age                 212.09730       120.67053    61.35591      3.09    0.0825
+                     MRT                   8.10878         1.95142   342.92342     17.27    <.0001
+                     stores             3335.02721       599.75595   614.09869     30.92    <.0001
+                     lat                1289.86994       162.25794  1255.07142     63.19    <.0001
+                     long                192.36384        81.43270   110.82500      5.58    0.0205
+                     ageStores            -0.03032         0.01606    70.81089      3.57    0.0625
+                     ageLat               -8.51321         4.83406    61.59574      3.10    0.0820
+                     MRTstores         -0.00074114      0.00040707    65.83378      3.31    0.0723
+                     MRTlat               -0.32491         0.07822   342.68758     17.25    <.0001
+                     storesLat          -133.48417        24.01785   613.45079     30.89    <.0001
+                     age2                  0.00731         0.00426    58.45258      2.94    0.0900
+
+                                    Bounds on condition number: 26817642, 1087647813
+
+
+                                              Backward Elimination: Step 3
+                              Variable age2 Removed: R-Square = 0.8908 and C(p) = 11.5318
+
+
+                                                 Analysis of Variance                         
+
+                                                      Sum of       Mean
+                         Source                 DF     Squares      Square   F Value    Pr > F
+                         ---------------  --------  ----------  ----------  --------  --------
+                         Model                  10       13766  1376.58253     67.73    <.0001
+                         Error                  83  1687.00743    20.32539                    
+                         Corrected Total        93       15453                                
+
+                     Variable   Parameter Estimate  Standard Error  Type II SS   F Value    Pr > F
+                     ---------  ------------------  --------------  ----------  --------  --------
+                     Intercept              -55550           11630   463.69949     22.81    <.0001
+                     age                 191.46923       121.46737    50.50306      2.48    0.1188
+                     MRT                   8.32275         1.97010   362.74174     17.85    <.0001
+                     stores             3510.94328       597.80240   701.08589     34.49    <.0001
+                     lat                1300.43072       164.02815  1277.54614     62.85    <.0001
+                     long                190.23459        82.37085   108.41034      5.33    0.0234
+                     ageStores            -0.03224         0.01621    80.41017      3.96    0.0500
+                     ageLat               -7.67476         4.86526    50.57730      2.49    0.1185
+                     MRTstores         -0.00079787      0.00041045    76.80526      3.78    0.0553
+                     MRTlat               -0.33349         0.07897   362.51370     17.84    <.0001
+                     storesLat          -140.52731        23.93979   700.35763     34.46    <.0001
+
+                                    Bounds on condition number: 26708092, 976723497
+
+
+                                              Backward Elimination: Step 4
+                               Variable age Removed: R-Square = 0.8876 and C(p) = 12.0324
+
+
+                                                 Analysis of Variance                         
+
+                                                      Sum of       Mean
+                         Source                 DF     Squares      Square   F Value    Pr > F
+                         ---------------  --------  ----------  ----------  --------  --------
+                         Model                   9       13715  1523.92470     73.67    <.0001
+                         Error                  84  1737.51049    20.68465                    
+                         Corrected Total        93       15453                                
+
+                     Variable   Parameter Estimate  Standard Error  Type II SS   F Value    Pr > F
+                     ---------  ------------------  --------------  ----------  --------  --------
+                     Intercept              -51340           11419   418.12681     20.21    <.0001
+                     MRT                   7.89070         1.96810   332.49352     16.07    0.0001
+                     stores             3418.75991       600.16985   671.17691     32.45    <.0001
+                     lat                1153.01874       135.94362  1488.00101     71.94    <.0001
+                     long                185.87044        83.04868   103.61040      5.01    0.0279
+                     ageStores            -0.04086         0.01539   145.75381      7.05    0.0095
+                     ageLat               -0.00564         0.00341    56.60296      2.74    0.1018
+                     MRTstores         -0.00086795      0.00041162    91.97014      4.45    0.0380
+                     MRTlat               -0.31617         0.07889   332.26405     16.06    0.0001
+                     storesLat          -136.82810        24.03411   670.41310     32.41    <.0001
+
+                                    Bounds on condition number: 26191121, 710723510
+
+
+                                              Backward Elimination: Step 5
+                             Variable ageLat Removed: R-Square = 0.8839 and C(p) = 12.8351
+
+
+                                                 Analysis of Variance                         
+
+                                                      Sum of       Mean
+                         Source                 DF     Squares      Square   F Value    Pr > F
+                         ---------------  --------  ----------  ----------  --------  --------
+                         Model                   8       13659  1707.33991     80.89    <.0001
+                         Error                  85  1794.11345    21.10722                    
+                         Corrected Total        93       15453                                
+
+                     Variable   Parameter Estimate  Standard Error  Type II SS   F Value    Pr > F
+                     ---------  ------------------  --------------  ----------  --------  --------
+                     Intercept              -56343           11123   541.57946     25.66    <.0001
+                     MRT                   7.62221         1.98133   312.37599     14.80    0.0002
+                     stores             3492.95850       604.57382   704.56189     33.38    <.0001
+                     lat                1159.29096       137.27178  1505.40505     71.32    <.0001
+                     long                225.71806        80.28625   166.83271      7.90    0.0061
+                     ageStores            -0.06264         0.00805  1278.97779     60.59    <.0001
+                     MRTstores         -0.00088114      0.00041573    94.82230      4.49    0.0370
+                     MRTlat               -0.30538         0.07942   312.11784     14.79    0.0002
+                     storesLat          -139.78123        24.21130   703.54574     33.33    <.0001
+
+                                    Bounds on condition number: 26012997, 627717845
+
+
+                          All variables left in the model are significant at the 0.0500 level.
+
+
+                                            Summary of Backward Elimination                                      
+
+           Step  Variable Removed  Number Vars In  Partial R-Square  Model R-Square      C(p)   F Value    Pr > F
+       --------  ----------------  --------------  ----------------  --------------  --------  --------  --------
+              1  ageMRT                        12            0.0004          0.8950   12.3019      0.30    0.5842
+              2  MRTlong                       11            0.0004          0.8946   10.6375      0.34    0.5623
+              3  age2                          10            0.0038          0.8908   11.5318      2.94    0.0900
+              4  age                            9            0.0033          0.8876   12.0324      2.48    0.1188
+              5  ageLat                         8            0.0037          0.8839   12.8351      2.74    0.1018
+
